@@ -56,27 +56,27 @@ const ICONOS: Record<string, LucideIcon> = {
 const PASOS = [
   {
     icono: RulerIcon,
-    titulo: "Sol·licita cita",
+    titulo: "Sol·licita pressupost o cita",
     texto: "Explican's què vols fer . Sense compromís.",
   },
   {
     icono: FileCheckIcon,
     titulo: "Pressupost en 24 Hores",
     texto:
-      "T'arribarà un enllaç amb el pressupuest desglossat: cada partida i el seu preu, i els opcionals per a que tu triïs.",
+      "T'arribarà un enllaç web amb el pressupuest desglossat",
   },
   {
     icono: HardHatIcon,
     titulo: "En marxa",
-    texto: "Acceptes firmant el pressupost desde el móbil i ens posem en marxa.",
+    texto: "Acceptes firmant el pressupost desde l'enllaç web i ens posem en marxa.",
   },
 ];
 
 const PROMESAS = [
   "Desglossat",
-  "Amb el preu de cada partida",
+  "Amb el preu de cada item",
   "Amb data de validació, per a que no hi hagi sorpreses",
-  "Firma desde el móbil, sense papers",
+  "Firma desde l'enllaç web, sense papers",
 ];
 
 export default async function Web() {
@@ -93,7 +93,7 @@ export default async function Web() {
         <section className="bg-marca text-white">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:py-24">
             <div>
-              <p className="text-sm font-medium text-white/60">Transformació Tecnològica amb IA</p>
+              <p className="text-sm font-medium text-white/60"></p>
               <h1 className="mt-3 text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">
                 Demana pressupost
               </h1>
@@ -134,7 +134,7 @@ export default async function Web() {
           </div>
         </section>
 
-        {/* -------------------------------------------------- tira de confianza */}
+        {/* -------------------------------------------------- tira de confianza 
         <section className="border-b bg-card">
           <dl className="mx-auto grid max-w-6xl grid-cols-3 divide-x px-4 py-6 sm:px-6">
             {[
@@ -148,9 +148,9 @@ export default async function Web() {
               </div>
             ))}
           </dl>
-        </section>
+        </section>*/}
 
-        {/* ------------------------------------------------------- lo que hacen */}
+        {/* ------------------------------------------------------- lo que hacen 
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Què fem</h2>
@@ -186,7 +186,7 @@ export default async function Web() {
               );
             })}
           </ul>
-        </section>
+        </section>*/}
 
         {/* ---------------------------------------------------- cómo trabajamos */}
         <section className="border-y bg-card">

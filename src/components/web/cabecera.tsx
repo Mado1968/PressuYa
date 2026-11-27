@@ -10,19 +10,19 @@ export function CabeceraWeb({ telefono, conBoton = true }: { telefono: string; c
         <Link href="https://newttia.vercel.app/" className="min-w-0">
           <div className="flex items-center gap-2">
             <span className="block text-lg leading-tight font-semibold tracking-tight text-black">
-              TTiA
+              
             </span>
             <Image
               src="/ttia-logo.png"
               alt="Logotipo de TTiA"
-              width={28}
-              height={26}
+              width={30}
+              height={28}
               className="h-auto w-7"
               style={{ height: "auto" }}
             />
           </div>
           <span className="block text-[11px] leading-tight text-muted-foreground">
-            Transformació Tecnològica amb IA
+           
           </span>
         </Link>
         <div className="flex items-center gap-2">
