@@ -15,9 +15,8 @@ export const metadata: Metadata = {
 };
 
 const PASOS = [
-  "Et truquem i ens expliques què necessites",
-  "Agendem una visita",
-  
+  "Omple el formulari i ens expliques què necessites",
+  "Agendem una visita o trucada",
 ];
 
 export default async function Solicitar() {
@@ -32,7 +31,7 @@ export default async function Solicitar() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">Demanar pressupost</h1>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Explican's què necessites.
+            
           </p>
           <ol className="mt-8 space-y-4">
             {PASOS.map((paso, i) => (
