@@ -15,7 +15,7 @@ export function CabeceraWeb({ telefono, conBoton = true }: { telefono: string; c
               alt="Logotipo de TTiA"
               width={48}
               height={45}
-              className="h-auto w-12"
+              className="h-auto w-16"
               style={{ height: "auto" }}
             />
           </div>
