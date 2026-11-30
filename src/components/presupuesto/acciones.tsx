@@ -117,7 +117,7 @@ export function AccionesDelPresupuesto({
             onClick={() => lanzar(() => reenviarAlCliente(presupuesto.id))}
           >
             {pendiente ? <LoaderCircleIcon className="animate-spin" /> : <SendIcon />}
-            Reenviar al Cliente
+            Reenviar al Client
           </Button>
 
           <div className="grid grid-cols-2 gap-2">
@@ -127,7 +127,7 @@ export function AccionesDelPresupuesto({
               onClick={() => lanzar(() => marcarGanado(presupuesto.id))}
             >
               <CircleCheckIcon className="text-ganado" />
-              Ganado
+              Guanyat
             </Button>
             <Button
               variant="outline"
@@ -138,7 +138,7 @@ export function AccionesDelPresupuesto({
               }}
             >
               <CircleSlashIcon className="text-perdido" />
-              Perdido
+              Perdut
             </Button>
           </div>
         </>
@@ -147,10 +147,10 @@ export function AccionesDelPresupuesto({
       {estaCerrado && (
         <p className="text-xs leading-relaxed text-muted-foreground">
           {estado === "guanyat"
-            ? "Obra ganada. Los seguimientos pendientes se cancelaron al cerrarla."
+            ? "Pressupost guanyat. Els seguiments pendents s'han cancelat."
             : estado === "perdut"
-              ? "Presupuesto perdido. Queda en el historial del cliente y cuenta en la tasa de firma."
-              : "Presupuesto caducado. Si el cliente lo vuelve a abrir, te avisa: es señal de compra."}
+              ? "Pressupost perdut. Queda en l'historial del client."
+              : "Pressupost caducat. Si el client l'obre de nou, t'avisa: es senyal de compra."}
         </p>
       )}
 
@@ -162,16 +162,15 @@ export function AccionesDelPresupuesto({
         render={<Link href={`/panel/plantillas/nueva?desde=${presupuesto.id}`} />}
       >
         <LayoutTemplateIcon />
-        Guardar como Plantilla
+        Guardar com a Plantilla
       </Button>
 
       <Dialog open={preguntandoPerdido} onOpenChange={setPreguntandoPerdido}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>¿Por Qué se Ha Perdido?</DialogTitle>
+            <DialogTitle>Per Qué s'ha Perdut?</DialogTitle>
             <DialogDescription>
-              El motivo se guarda en la ficha y en el timeline. Es lo que luego te dice por qué
-              pierdes obras.
+              El motiu es guarda a la fitxa i al timeline.
             </DialogDescription>
           </DialogHeader>
 
@@ -185,14 +184,14 @@ export function AccionesDelPresupuesto({
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="motivo" className="text-xs text-muted-foreground">
-                Motivo
+                Motiu
               </Label>
               <Textarea
                 id="motivo"
                 rows={3}
                 value={motivo}
                 onChange={(e) => setMotivo(e.target.value)}
-                placeholder="Se lo ha quedado otro industrial más barato."
+                placeholder="Ha optat per un més barat."
               />
             </div>
           </div>
@@ -209,7 +208,7 @@ export function AccionesDelPresupuesto({
                 lanzar(() => marcarPerdido(presupuesto.id, motivo));
               }}
             >
-              Marcar como Perdido
+              Marcar com a Perdut
             </Button>
           </DialogFooter>
         </DialogContent>

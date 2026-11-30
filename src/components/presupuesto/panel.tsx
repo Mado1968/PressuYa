@@ -19,14 +19,14 @@ export function PanelDelPresupuesto({
       <TabsList variant="line" className="w-full justify-start border-b pb-1">
         <TabsTrigger value="general">General</TabsTrigger>
         <TabsTrigger value="actividad">
-          Actividad
+          Activitat
           {cuantosEventos > 0 && (
             <span className="cifra ml-1 rounded-sm bg-secondary px-1 text-[11px] text-muted-foreground">
               {cuantosEventos}
             </span>
           )}
         </TabsTrigger>
-        <TabsTrigger value="seguimientos">Seguimientos</TabsTrigger>
+        <TabsTrigger value="seguimientos">Seguiments</TabsTrigger>
       </TabsList>
       <TabsContent value="general">{general}</TabsContent>
       <TabsContent value="actividad">{actividad}</TabsContent>

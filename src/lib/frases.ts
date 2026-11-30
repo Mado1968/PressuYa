@@ -98,15 +98,15 @@ export function fraseDeEvento(tipo: string, metaJson: string): Frase {
         icono: "obert",
         tono: meta.expirado ? "avis" : "normal",
         texto: meta.expirado
-          ? `El client ha tornata obrir el pressupost caducat · ${formatoVisita(visitaN)} · ${dispositivo} · ${ciudad}`
+          ? `El client ha tornat a obrir el pressupost caducat · ${formatoVisita(visitaN)} · ${dispositivo} · ${ciudad}`
           : `El client ha obert el pressupost · ${formatoVisita(visitaN)} · ${dispositivo} · ${ciudad}`,
         detalle,
       };
     }
 
     case "seccion_leida": {
-      const seccion = texto(meta, "seccion") as Seccion | null;
-      const duracion = numero(meta, "duracionS");
+      const seccion = texto(meta, "secció") as Seccion | null;
+      const duracion = numero(meta, "duració");
       return {
         icono: "obert",
         texto: `Ha llegit ${seccion ? ETIQUETA_SECCION[seccion] ?? seccion : "una secció."}`,
@@ -126,7 +126,7 @@ export function fraseDeEvento(tipo: string, metaJson: string): Frase {
       const n = numero(meta, "numero") ?? 1;
       return {
         icono: "seguiment",
-        texto: n === 3 ? "Seguiment 3 enviado (avis de caducitat)" : `Seguiment ${n} enviat`,
+        texto: n === 3 ? "Seguiment 3 enviat (avis de caducitat)" : `Seguiment ${n} enviat`,
         detalle: texto(meta, "text") ?? undefined,
       };
     }
@@ -140,7 +140,7 @@ export function fraseDeEvento(tipo: string, metaJson: string): Frase {
 
     case "cambio_estado": {
       const a = texto(meta, "a") as Estado | null;
-      const etiqueta = a ? (ETIQUETA_ESTADO[a] ?? a) : "otro estado";
+      const etiqueta = a ? (ETIQUETA_ESTADO[a] ?? a) : "un altre estat";
       return {
         icono: "estat",
         tono: a === "guanyat" ? "bo" : a === "perdut" || a === "expirat" ? "dolent" : "normal",

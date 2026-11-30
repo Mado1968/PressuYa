@@ -80,12 +80,12 @@ function salidaValidada<T>(contenido: string | null, esquema: z.ZodType<T>, trab
 /* ------------------------------------------------------------------------ */
 
 const UNIDADES_EXPLICADAS = [
-  "ud = unidad (una puerta, un inodoro, un contenedor)",
-  "m2 = metro cuadrado (alicatados, solados, pintura)",
+  "Hs = unidad (Harness completo)",
+  "Ass = Asesorar en estrategia y planificación",
   "ml = metro lineal (mobiliario de cocina, encimeras, rodapiés, armarios)",
-  "m3 = metro cúbico (escombro)",
-  "h = hora (mano de obra suelta)",
-  "pa = partida alzada (protecciones, limpieza final, gestiones, remates)",
+  "h = hora de desarrollador",
+  "e = hora extra",
+  "pr = proyecto de aplicación",
 ].join(" · ");
 
 /* ------------------------------------------------------------------------ */
@@ -95,7 +95,7 @@ const UNIDADES_EXPLICADAS = [
 const ConceptoIa = z.object({
   descripcion: z
     .string()
-    .describe("Descripción corta del trabajo, en castellano de oficio. Sin precios ni importes."),
+    .describe("Descripción corta del trabajo, en catalán. Sin precios ni importes."),
   medicion: z
     .number()
     .nullable()
@@ -117,11 +117,11 @@ const VisitaIa = z.object({
   direccion: z
     .string()
     .nullable()
-    .describe("Dirección de la obra tal y como se dice (calle, número, piso, población)."),
+    .describe("Dirección tal y como se dice (calle, número, piso, población)."),
   titulo: z
     .string()
     .describe(
-      "Título corto de la obra, como lo escribiría un jefe de obra: «Reforma de baño», «Cocina completa con isla», «Pintura integral de piso de 90 m²».",
+      "Título corto del trabajo, como lo escribiría un Product owner: «Harness y contexto», «Orenar datos», «Planificar la seguridad de los datos».",
     ),
   urgencia: z
     .enum(URGENCIAS)
@@ -139,17 +139,16 @@ Tu único trabajo es ENTENDER lo que ha dicho y ordenarlo. No valoras, no pones 
 
 Reglas:
 - Saca un concepto por cada trabajo mencionado, en el orden en que se cuentan.
-- La medición, SOLO si se ha dicho. «Unos cuarenta metros» es 40. «Hay que pintar el piso» sin metros es medicion null.
 - Unidades posibles: ${UNIDADES_EXPLICADAS}.
-- Si se dice una cantidad sin unidad clara pero se deduce del trabajo (alicatar → m2, mueble de cocina → ml, puertas → ud), pon la unidad deducida.
+- Si se dice una cantidad sin unidad clara pero se deduce del trabajo , pon la unidad deducida.
 - El dictado viene de voz: puede traer muletillas, frases cortadas y números escritos con letra. Interpreta con sentido común de obra, pero no te inventes nada que no esté.
 - Si Francesc no dice el nombre del cliente, el teléfono o el email, son null. No los deduzcas de la dirección.
-- Todo en castellano.`;
+- Todo en catalán.`;
 
 /** Fase 1 · Del texto dictado o pegado saca cliente, dirección, urgencia y conceptos. */
 export async function extraerVisita(texto: string): Promise<VisitaExtraida> {
   const limpio = texto.trim();
-  if (!limpio) throw new Error("No hay nada que leer: dicta la visita o pega tus notas.");
+  if (!limpio) throw new Error("No hi ha res per llegir: dicta la visita o escriu les notes.");
 
   const respuesta = await cliente().chat.completions.create({
     model: MODELO,
@@ -204,7 +203,7 @@ const CasacionIa = z.object({
     .number()
     .describe("La medición del concepto expresada en la unidad de esa partida del banco."),
   confianza: z.number().describe("De 0 a 1. Lo seguro que estás de que esa partida es la correcta."),
-  motivo: z.string().describe("Una sola frase, en castellano, explicando por qué esa partida o por qué ninguna."),
+  motivo: z.string().describe("Una sola frase, en catalán, explicando por qué esa partida o por qué ninguna."),
 });
 
 const CasacionesIa = z.object({ casaciones: z.array(CasacionIa) });
@@ -218,7 +217,7 @@ Reglas que no se saltan:
 - La medición va SIEMPRE en la unidad de la partida elegida. Si el concepto viene en otra unidad, conviértela con criterio de obra. Si el concepto no trae medición, propón la que tenga sentido para lo descrito (y si no hay forma de saberlo, 1).
 - La confianza es honesta: 0,9 o más cuando la partida es literalmente lo descrito; alrededor de 0,7 cuando es lo mismo dicho de otra forma; por debajo de 0,6 cuando dudas de verdad. Por debajo de 0,6 la línea saldrá marcada en amarillo para que Francesc la revise, y eso está bien.
 - Devuelve exactamente una casación por concepto, con su índice.
-- El motivo, una frase, en castellano de oficio.
+- El motivo, una frase, en catalán mejor.
 
 No pones precios ni importes: de eso se encarga el servidor con el banco.`;
 
@@ -275,7 +274,7 @@ export async function casarConceptos(conceptos: ConceptoCrudo[]): Promise<Casaci
         codigo: null,
         medicion: concepto.medicion ?? 1,
         confianza: 0,
-        motivo: "La máquina no ha sabido asignarle ninguna partida del banco.",
+        motivo: "PressuYa no ha sabut assignar cap partida del banco.",
       };
     }
     const medicion =
@@ -304,9 +303,9 @@ const SeguimientoIa = z.object({
 
 const SeguimientosIa = z.object({ seguimientos: z.array(SeguimientoIa) });
 
-const INSTRUCCIONES_SEGUIMIENTOS = `Escribes como Francesc, jefe de TTiA (Barcelona), una empresa de soluciones con IA de dos personas. Acabas de mandarle un presupuesto a un cliente y preparas los tres mensajes de seguimiento que saldrán solos a los 3, 7 y 14 días.
+const INSTRUCCIONES_SEGUIMIENTOS = `Escribes como Francesc, jefe de TTiA (Barcelona), una empresa de soluciones con IA. Acabas de mandarle un presupuesto a un cliente y preparas los tres mensajes de seguimiento que saldrán solos a los 3, 7 y 14 días.
 
-Cómo escribe Francesc: cercano y profesional, de tú, castellano de oficio, sin marketing, sin emojis, sin exclamaciones de vendedor. Habla como quien lleva veinte años desarrollando soluciones con IA.
+Cómo escribe Francesc: cercano y profesional, de tú, castalán, sin marketing, sin emojis, sin exclamaciones de vendedor. Habla como quien lleva veinte años desarrollando soluciones con IA.
 
 Los tres mensajes, cada uno con SU ángulo y sin repetirse:
 1. seguimiento_1 (3 días) · recordatorio amable: ¿ha podido verlo con calma?, ofrecerse a repasar las partidas o los plazos sin compromiso.

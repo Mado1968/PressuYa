@@ -125,7 +125,7 @@ export function formatoRelativo(
   const ms = (fecha instanceof Date ? fecha.getTime() : fecha) - referencia.getTime();
   const abs = Math.abs(ms);
   const rtf = new Intl.RelativeTimeFormat("es-ES", { numeric: "auto" });
-  if (abs < UN_MINUTO) return "ahora mismo";
+  if (abs < UN_MINUTO) return "ara mateix";
   if (abs < UNA_HORA) return rtf.format(Math.round(ms / UN_MINUTO), "minute");
   if (abs < UN_DIA) return rtf.format(Math.round(ms / UNA_HORA), "hour");
   return rtf.format(Math.round(ms / UN_DIA), "day");
@@ -138,9 +138,9 @@ export function formatoDiasRestantes(
 ): string {
   if (fecha == null) return "—";
   const dias = diasEntre(referencia, fecha);
-  if (dias < 0) return "caducado";
-  if (dias === 0) return "hoy";
-  return dias === 1 ? "1 día" : `${dias} días`;
+  if (dias < 0) return "caducat";
+  if (dias === 0) return "avui";
+  return dias === 1 ? "1 dia" : `${dias} dies`;
 }
 
 /** «2 min 30 s», «45 s». Para el tiempo por sección. */

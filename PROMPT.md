@@ -53,20 +53,20 @@ improvises.
 
 ## El problema que resolvemos
 
-TTiA es una empresa de reformas de 8 personas en Barcelona. El dueño
+TTiA es una empresa de soluciones con IA en Barcelona. El dueño
 se llama Francesc. Pierde dinero de dos formas:
 
 1. **Presupuestar es lento.** Cada visita a un piso se convierte en 6-8 horas
    de despacho desglosando partidas, y el presupuesto se entrega 15-20 días
-   después. Quien responde primero se lleva la obra: Francesc pierde obras de
+   después. Quien responde primero se lleva el trabajo: Francesc pierde trabajos de
    8.000-20.000 € por lento, no por caro.
 2. **Nadie persigue lo enviado.** Los presupuestos salen como PDF por email o
    WhatsApp y mueren en silencio: no sabe si el cliente lo ha leído, nadie hace
-   seguimiento porque todos están en obra, y el dinero se evapora.
+   seguimiento porque todos están en el trabajo, y el dinero se evapora.
 
 ## El producto
 
-Un sistema donde Francesc dicta la visita al salir del piso y obtiene un
+Un sistema donde Francesc dicta la visita al salir de una visita y obtiene un
 presupuesto profesional con su marca en minutos, y donde cada presupuesto
 enviado avisa cuando el cliente lo lee, se persigue solo, caduca con fecha, se
 firma en la propia página y se mide en un panel con euros reales (sumas de
@@ -246,7 +246,7 @@ en `/`, el formulario en `/solicitar` y la página del presupuesto en
 
 **Mayúsculas de la interfaz**: los botones, los títulos de pantalla, los
 titulines de sección, las etiquetas de campo, las cabeceras de tabla y los
-nombres que vienen de la base (el título de la obra, el nombre de una
+nombres que vienen de la base (el título del trabajo, el nombre de una
 plantilla, el capítulo, la partida) se pintan en **Title Case castellano**:
 palabras significativas en mayúscula y artículos, preposiciones y conjunciones
 en minúscula salvo que abran («Enviar al Cliente», «Guardar como Plantilla»,
@@ -313,13 +313,13 @@ Fuera del menú:
    **capítulos reales del banco de precios**, cada uno con sus partidas de
    ejemplo, no inventados; una tira de confianza con cifras contadas en la base
    (clientes, obras contratadas, partidas con precio); cómo trabajan en tres
-   pasos (visita → presupuesto en 24 h → obra);
+   pasos (visita → presupuesto en 24 h → trabajo);
    y el pie con teléfono, email, CIF y dirección de Ajustes. Primero móvil.
    Nada de lorem ipsum, nada de fotos de stock: tipografía, color y espacio.
    **Todo lo que enseñe sale de la base** (`negocio` y `partida`), para que al
    cambiar Ajustes cambie la landing.
 10. **Pedir presupuesto** (pública, `/solicitar`). Un formulario corto y
-   honesto: nombre, teléfono, email (opcional), dirección de la obra, qué obra
+   honesto: nombre, teléfono, email (opcional), dirección de la trabajo, qué trabajo
    es (baño, cocina, piso completo, pintura u otra: decide el título de la
    solicitud), para cuándo (sin prisa, en unos meses, cuanto antes: es la
    urgencia), «cuéntanos qué quieres hacer» (texto libre) y el permiso para
@@ -330,7 +330,7 @@ Fuera del menú:
    · Reforma de baño · Carrer de Verdi 71»). Las reglas de validación viven en
    un solo fichero (`src/lib/solicitud-web.ts`) que usan a la vez el navegador y
    el servidor. La pantalla de gracias dice la verdad: que Francesc
-   llamará para concertar la visita, porque **sin ver la obra no hay
+   llamará para concertar la visita, porque **sin ver la trabajo no hay
    presupuesto**. Defensas obligatorias, sin librerías: campo trampa oculto
    (honeypot), límite por IP (una solicitud por minuto, cinco por hora, en una
    tabla) y validación en el servidor.
@@ -368,7 +368,7 @@ Fuera del menú:
   web** trae lo que el cliente supo contar y ninguna medición. La segunda entra
   con `origen = "cliente"`, se distingue en la bandeja con su badge, y al
   convertirla el producto avisa de lo que es: sale un borrador con todas las
-  líneas amarillas y sin precio, porque nadie ha visto la obra. La regla de los
+  líneas amarillas y sin precio, porque nadie ha visto el trabajo. La regla de los
   precios no se relaja por venir de internet.
 - **Tracking**: cada apertura crea un evento de lectura con visitante, visita
   n.º, ciudad, dispositivo y tiempo por sección, alimenta el timeline y
@@ -396,7 +396,7 @@ Fuera del menú:
   por presupuesto antes de enviar.
 - **Firma**: al firmar se guardan la imagen, la fecha y hora, la IP y el
   dispositivo; el presupuesto pasa a Ganado; aviso («✅ María ha aceptado y
-  firmado el presupuesto de 14.300 € · obra ganada»); la página pública muestra
+  firmado el presupuesto de 14.300 € · trabajo ganado»); la página pública muestra
   el sello y deja de ser editable.
 
 ## La IA dentro del producto (dos trabajos, nada más)
@@ -405,7 +405,7 @@ Fuera del menú:
 
 - *Entender* (fase 1): del texto dictado o pegado extrae, con esquema estricto,
   el nombre del cliente si se dice, teléfono o email si se dicen, la dirección
-  de la obra, la urgencia (baja, media o alta) y la lista de conceptos, cada uno
+  de el trabajo, la urgencia (baja, media o alta) y la lista de conceptos, cada uno
   con descripción corta, medición y unidad si se han dicho, y notas. No valora
   ni pone precios.
 - *Casar* (fase 2): recibe los conceptos y el banco de precios activo completo
@@ -422,7 +422,7 @@ Fuera del menú:
 enviar): tono cercano y profesional, en castellano, firmados por Francesc, cortos
 (60-90 palabras), cada uno con un ángulo distinto (recordatorio amable · «¿os
 encajó el precio o lo ajustamos por fases?» · aviso de caducidad con los días
-que quedan), a partir del presupuesto (cliente, obra, total, líneas
+que quedan), a partir del presupuesto (cliente,trabajo total, líneas
 principales) y de los textos base de Ajustes.
 
 Todo lo demás (el cálculo, los estados, los tiempos, el tracking, las métricas)

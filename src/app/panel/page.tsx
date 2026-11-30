@@ -41,7 +41,7 @@ export default async function Inicio() {
 
       <section className="overflow-hidden rounded-xl border bg-card">
         <header className="flex items-baseline justify-between gap-3 border-b px-5 py-3.5">
-          <h2 className="font-semibold">Els nombres</h2>
+          <h2 className="font-semibold">Estat actual - € -</h2>
           <span className="text-xs text-muted-foreground">
             sumas de pressupostos,visites i factures.
           </span>

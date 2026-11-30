@@ -98,7 +98,7 @@ export default async function Web() {
                 Demana pressupost
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
-                Indica què necessites o què vols sol·lucionar.Et fem el pressupost.Sense esperar setmanes.
+                Indica què necessites o què vols sol·lucionar. Et fem el pressupost. Sense esperar setmanes.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -213,7 +213,7 @@ export default async function Web() {
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-marca px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Explican's la teva necessitat?</h2>
+              <h2 className="text-2xl font-semibold tracking-tight">Explican's la teva necessitat</h2>
               <p className="mt-2 max-w-lg text-white/75">
                 Explica que vols resoldre i ens posem en contacte.
               </p>
