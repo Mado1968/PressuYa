@@ -38,10 +38,7 @@ export default async function Ajustes() {
         <p className="flex items-start gap-2 rounded-lg border bg-card px-4 py-3 text-xs text-muted-foreground">
           <InfoIcon className="mt-px size-4 shrink-0" />
           <span>
-            Aquesta base está carregada amb dades de TTiA: els clients, els pressupostos i les
-            lectures són inventades per poder enseñar el producto. El banc de preus sí és el de
-            TTiA. Francesc empezó a usar PressuYa el {formatoFecha(negocio.fechaAlta)}; 
-            anterior a aquesta data es historial importat.
+            Aquesta base está carregada amb dades de TTiA.
           </span>
         </p>
       )}

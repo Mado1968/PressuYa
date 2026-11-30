@@ -104,7 +104,7 @@ export function FormularioAjustes({ valores }: { valores: ValoresAjustes }) {
             etiqueta="Condicions"
             filas={9}
             defaultValue={iniciales.condiciones}
-            ayuda="Una condición por línea. Salen al pie del presupuesto y en la página del cliente."
+            ayuda="Una condició per linia. Surten al piu del pressupuost i a la pàgina del client."
             className="sm:col-span-2"
           />
         </div>
