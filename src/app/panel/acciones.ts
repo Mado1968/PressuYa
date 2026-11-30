@@ -14,9 +14,9 @@ export async function marcarLeidos() {
 }
 
 /** «⏩ +1 día», «⏩ +3 días» y «Reiniciar reloj». Mover el reloj dispara el tick. */
-export async function adelantarReloj(dias: number) {
+export async function adelantarReloj(dies: number) {
   await exigirSesion();
-  await moverReloj(dias === 0 ? 0 : dias * UN_DIA);
+  await moverReloj(dies === 0 ? 0 : dies * UN_DIA);
   await tick();
   revalidatePath("/", "layout");
 }
