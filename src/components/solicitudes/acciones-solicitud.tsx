@@ -69,7 +69,7 @@ export function AccionesDeSolicitud({
               {mensaje}
             </span>
             <span className="sr-only" role="status">
-              Convirtiendo la solicitud en un presupuesto.
+              Convertint la solicitud en un pressupost.
             </span>
           </div>
         ),
