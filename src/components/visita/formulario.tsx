@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useToastCargandoIA } from "@/components/ui/use-toast-carga-ia";
 import { empezarDictado, hayDictado, type Dictado } from "@/components/visita/dictado";
 import { formatoMedicion, formatoUnidad } from "@/lib/formato";
 import type { ConceptoCrudo, Urgencia } from "@/lib/tipos";
@@ -47,6 +48,7 @@ export function FormularioDeVisita({ conIa }: { conIa: boolean }) {
   const [leyendo, setLeyendo] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [visita, setVisita] = useState<VisitaLeida | null>(null);
+  const cerrarToastCargandoIA = useToastCargandoIA(leyendo);
 
   const dictadoRef = useRef<Dictado | null>(null);
   const cajaRef = useRef<HTMLTextAreaElement>(null);
@@ -92,6 +94,7 @@ export function FormularioDeVisita({ conIa }: { conIa: boolean }) {
     try {
       const resultado = await leerLaVisita(texto);
       if (!resultado.ok) {
+        cerrarToastCargandoIA();
         toast.error(resultado.mensaje);
         return;
       }
@@ -202,10 +205,7 @@ export function FormularioDeVisita({ conIa }: { conIa: boolean }) {
             </p>
             <Button type="button" onClick={leer} disabled={!hayTexto || leyendo || guardando}>
               {leyendo ? (
-                <>
-                  <LoaderIcon data-icon="inline-start" className="animate-spin" />
-                  Llegint la Visita…
-                </>
+                "Llegint la Visita…"
               ) : (
                 <>
                   <BrainIcon data-icon="inline-start" />
