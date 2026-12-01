@@ -1,7 +1,7 @@
 "use client";
 // Los dos botones de una solicitud. «Convertir» pasa por la IA, así que la
 // interfaz dice lo que está haciendo mientras tanto: nunca un spinner mudo.
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useId, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "cn";
 import { ArrowRightIcon, LoaderIcon, PhoneIcon, RotateCcwIcon, XIcon } from "lucide-react";
@@ -13,16 +13,10 @@ import {
   recuperarSolicitud,
 } from "@/app/panel/solicitudes/acciones";
 
-const MENSAJES_CARGA_WEB = [
-  "Convertint la sol·licitud del client en pressupost…",
-  "Preparant el pressupost amb la informació rebuda…",
-  "Aquesta conversió pot trigar uns instants…",
-] as const;
-
-const MENSAJES_CARGA_VISITA = [
-  "Convertint les notes de la visita en pressupost…",
-  "Preparant les partides de la visita…",
-  "Aquesta conversió pot trigar uns instants…",
+const MENSAJES_CARGA_IA = [
+  "Processant amb IA",
+  "reben dades IA",
+  "La IA està convertint...",
 ] as const;
 
 export function AccionesDeSolicitud({
@@ -44,18 +38,56 @@ export function AccionesDeSolicitud({
   const router = useRouter();
   const [convirtiendo, convertir] = useTransition();
   const [moviendo, mover] = useTransition();
-  const [indiceMensajeCarga, setIndiceMensajeCarga] = useState(0);
-  const mensajesCarga = deLaWeb ? MENSAJES_CARGA_WEB : MENSAJES_CARGA_VISITA;
+  const toastId = `conversion-solicitud-${useId()}`;
 
   useEffect(() => {
     if (!convirtiendo) return;
 
-    const intervalo = window.setInterval(() => {
-      setIndiceMensajeCarga((indice) => (indice + 1) % mensajesCarga.length);
-    }, 5000);
+    let indiceMensaje = 0;
+    const opcionesToast = {
+      id: toastId,
+      duration: Infinity,
+      position: "bottom-right" as const,
+      dismissible: false,
+      style: { width: "min(24rem, calc(100vw - 2rem))" },
+    };
+    const mostrarToast = (mensaje: (typeof MENSAJES_CARGA_IA)[number]) =>
+      toast.custom(
+        () => (
+          <div
+            className="flex w-full items-center gap-3 rounded-xl border-2 border-primary/40 bg-popover px-4 py-3 text-popover-foreground shadow-xl"
+            aria-busy="true"
+          >
+            <LoaderIcon
+              aria-hidden="true"
+              className="size-7 shrink-0 animate-spin text-primary motion-reduce:animate-none"
+            />
+            <span
+              aria-hidden="true"
+              className="min-w-0 break-words text-base font-semibold leading-snug"
+            >
+              {mensaje}
+            </span>
+            <span className="sr-only" role="status">
+              Convirtiendo la solicitud en un presupuesto.
+            </span>
+          </div>
+        ),
+        opcionesToast,
+      );
 
-    return () => window.clearInterval(intervalo);
-  }, [convirtiendo, mensajesCarga.length]);
+    mostrarToast(MENSAJES_CARGA_IA[indiceMensaje]);
+
+    const intervalo = window.setInterval(() => {
+      indiceMensaje = (indiceMensaje + 1) % MENSAJES_CARGA_IA.length;
+      mostrarToast(MENSAJES_CARGA_IA[indiceMensaje]);
+    }, 3000);
+
+    return () => {
+      window.clearInterval(intervalo);
+      toast.dismiss(toastId);
+    };
+  }, [convirtiendo, toastId]);
 
   if (estado === "convertida") {
     return (
@@ -122,39 +154,23 @@ export function AccionesDeSolicitud({
         {moviendo ? "Descartant…" : "Descartar"}
       </Button>
 
-      {convirtiendo ? (
-        <div
-          className="flex min-h-10 w-full items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-sm font-medium sm:w-auto sm:min-w-72"
-          aria-busy="true"
-        >
-          <LoaderIcon
-            aria-hidden="true"
-            className="size-6 shrink-0 animate-spin text-primary motion-reduce:animate-none"
-          />
-          <span aria-hidden="true" className="min-w-0 leading-snug">
-            {mensajesCarga[indiceMensajeCarga]}
-          </span>
-          <span className="sr-only" role="status">
-            Convirtiendo la solicitud en un presupuesto.
-          </span>
-        </div>
-      ) : (
-        <Button
-          size="sm"
-          className="min-h-10 w-full sm:min-h-7 sm:w-auto"
-          disabled={moviendo}
-          onClick={() => {
-            setIndiceMensajeCarga(0);
-            convertir(async () => {
-              const fallo = await convertirSolicitud(solicitudId);
-              if (fallo && !fallo.ok) toast.error(fallo.mensaje);
-            });
-          }}
-        >
-          Convertir en Pressupost
-          <ArrowRightIcon data-icon="inline-end" />
-        </Button>
-      )}
+      <Button
+        size="sm"
+        className="min-h-10 w-full sm:min-h-7 sm:w-auto"
+        disabled={convirtiendo || moviendo}
+        onClick={() =>
+          convertir(async () => {
+            const fallo = await convertirSolicitud(solicitudId);
+            if (fallo && !fallo.ok) {
+              toast.dismiss(toastId);
+              toast.error(fallo.mensaje);
+            }
+          })
+        }
+      >
+        Convertir en Pressupost
+        <ArrowRightIcon data-icon="inline-end" />
+      </Button>
     </div>
   );
 }
