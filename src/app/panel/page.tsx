@@ -39,7 +39,7 @@ export default async function Inicio() {
 
       <Hoy />
 
-      <section className="overflow-hidden rounded-xl border border-[#d73523] bg-card">
+      <section className="overflow-hidden rounded-x3 border border-[#d73523] bg-card">
         <header className="flex items-baseline justify-between gap-3 border-b px-5 py-3.5">
           <h1 className="font-semibold">Estat actual.</h1>
           <span className="text-xs text-muted-foreground">
