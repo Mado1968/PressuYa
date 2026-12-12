@@ -496,13 +496,13 @@ export async function sembrar() {
     }
 
     if (primeraApertura && enviadoEn) {
-      eventos.push({ tipo: "cambio_estado", meta: { a: "vist", porque: "el client l'ha obert" }, ts: primeraApertura });
+      eventos.push({ tipo: "canvi_estat", meta: { a: "vist", porque: "el client l'ha obert" }, ts: primeraApertura });
     }
 
     if (respondioEn) {
-      eventos.push({ tipo: "resposta_cliente", meta: { texto: def.respuesta!.texto }, ts: respondioEn });
+      eventos.push({ tipo: "resposta_client", meta: { texto: def.respuesta!.texto }, ts: respondioEn });
       eventos.push({
-        tipo: "cambio_estado",
+        tipo: "canvi_estat",
         meta: { a: "en_conversa", porque: "el client ha escrit" },
         ts: respondioEn,
       });
@@ -585,7 +585,7 @@ export async function sembrar() {
         ts: firmadoEn,
       });
       eventos.push({
-        tipo: "cambio_estado",
+        tipo: "canvi_estat",
         meta: { a: "guanyat", porque: "el client ha firmat el pressupost" },
         ts: new Date(firmadoEn.getTime() + 1000),
       });
@@ -597,13 +597,13 @@ export async function sembrar() {
       }
     } else if (def.estado === "perdut" && cerradoEn) {
       eventos.push({
-        tipo: "cambio_estado",
+        tipo: "canvi_estat",
         meta: { a: "perdut", porque: def.motivo ?? "sense motiu" },
         ts: cerradoEn,
       });
     } else if (def.estado === "expirat" && cerradoEn) {
       eventos.push({
-        tipo: "cambio_estado",
+        tipo: "canvi_estat",
         meta: { a: "expirat", porque: "ha pasado la data de validesa sense tancar" },
         ts: cerradoEn,
       });
