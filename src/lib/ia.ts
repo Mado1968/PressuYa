@@ -81,11 +81,11 @@ function salidaValidada<T>(contenido: string | null, esquema: z.ZodType<T>, trab
 
 const UNIDADES_EXPLICADAS = [
   "Hs = unidad (Harness completo)",
-  "Ass = Asesorar en estrategia y planificación",
-  "ml = metro lineal (mobiliario de cocina, encimeras, rodapiés, armarios)",
-  "h = hora de desarrollador",
+  "Ass = Assesorar en estratègia y planificació",
+  "ml = metro lineal",
+  "h = hora de desenvolupador",
   "e = hora extra",
-  "pr = proyecto de aplicación",
+  "pr = projecte d'aplicació",
 ].join(" · ");
 
 /* ------------------------------------------------------------------------ */
@@ -99,11 +99,11 @@ const ConceptoIa = z.object({
   medicion: z
     .number()
     .nullable()
-    .describe("La medición SOLO si se ha dicho en la visita. Si no se ha dicho, null."),
+    .describe("La valoració SOLO si se ha dicho en la visita. Si no se ha dicho, null."),
   unidad: z
     .enum(UNIDADES)
     .nullable()
-    .describe("La unidad de esa medición SOLO si se deduce de lo dicho. Si no, null."),
+    .describe("La unidad de valoració SOLO si se deduce de lo dicho. Si no, null."),
   notas: z
     .string()
     .nullable()
@@ -111,7 +111,7 @@ const ConceptoIa = z.object({
 });
 
 const VisitaIa = z.object({
-  clienteNombre: z.string().nullable().describe("Nombre del cliente si se dice. Si no, null."),
+  clienteNombre: z.string().nullable().describe("Nom del client si se dice. Si no, null."),
   telefono: z.string().nullable().describe("Teléfono si se dice. Si no, null."),
   email: z.string().nullable().describe("Email si se dice. Si no, null."),
   direccion: z
@@ -201,7 +201,7 @@ const CasacionIa = z.object({
     ),
   medicion: z
     .number()
-    .describe("La medición del concepto expresada en la unidad de esa partida del banco."),
+    .describe("La valoración del concepto expresada en la unidad de esa partida del banco."),
   confianza: z.number().describe("De 0 a 1. Lo seguro que estás de que esa partida es la correcta."),
   motivo: z.string().describe("Una sola frase, en catalán, explicando por qué esa partida o por qué ninguna."),
 });
@@ -214,7 +214,7 @@ Reglas que no se saltan:
 - El código que devuelvas tiene que estar COPIADO LETRA A LETRA del catálogo que se te da. NUNCA te inventes un código, ni lo compongas, ni lo aproximes. Si ninguna partida encaja de verdad, devuelve codigo null: es una respuesta perfectamente válida y es preferible a forzar una partida que no es.
 - Si una descripción encaja con varias partidas, elige la MÁS ESPECÍFICA.
 - Si dudas entre dos gamas (mitjana y alta), elige la GAMA MITJANA.
-- La medición va SIEMPRE en la unidad de la partida elegida. Si el concepto viene en otra unidad, conviértela con criterio de obra. Si el concepto no trae medición, propón la que tenga sentido para lo descrito (y si no hay forma de saberlo, 1).
+- La valoración va SIEMPRE en la unidad de la partida elegida. Si el concepto viene en otra unidad, conviértela con criterio de obra. Si el concepto no trae valoración, propón la que tenga sentido para lo descrito (y si no hay forma de saberlo, 1).
 - La confianza es honesta: 0,9 o más cuando la partida es literalmente lo descrito; alrededor de 0,7 cuando es lo mismo dicho de otra forma; por debajo de 0,6 cuando dudas de verdad. Por debajo de 0,6 la línea saldrá marcada en amarillo para que Francesc la revise, y eso está bien.
 - Devuelve exactamente una casación por concepto, con su índice.
 - El motivo, una frase, en catalán mejor.
@@ -239,7 +239,7 @@ export async function casarConceptos(conceptos: ConceptoCrudo[]): Promise<Casaci
       const medida =
         c.medicion != null
           ? ` — medición dicha: ${formatoMedicion(c.medicion)}${c.unidad ? ` ${formatoUnidad(c.unidad)}` : ""}`
-          : " — sin medición dicha";
+          : " — sin determinar dicha";
       return `[${i}] ${c.descripcion}${medida}${c.notas ? ` (${c.notas})` : ""}`;
     })
     .join("\n");

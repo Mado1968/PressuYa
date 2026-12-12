@@ -62,7 +62,7 @@ export default async function Solicitudes({ searchParams }: PageProps<"/panel/so
         }
       />
 
-      <nav className="flex flex-wrap items-center gap-1 border-b">
+      <nav className="flex flex-wrap items-center gap-1 border-[#d73523]">
         {FILTROS.map((f) => {
           const activo = f.clave === filtro;
           const n = cuantas(f.clave);
