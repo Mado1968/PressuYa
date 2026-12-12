@@ -53,7 +53,7 @@ export default async function Solicitudes({ searchParams }: PageProps<"/panel/so
     <div className="mx-auto flex max-w-5xl flex-col gap-5">
       <PageHeader
         titulo="Solicituds"
-        subtitulo="Cada visita que dictes y cada petició que arriba desde la web estan aqui, llestes per a convertir-se en pressupost."
+        subtitulo=""
         acciones={
           <Button nativeButton={false} render={<Link href="/panel/nueva-visita" />}>
             <FilePlusIcon data-icon="inline-start" />
@@ -73,7 +73,7 @@ export default async function Solicitudes({ searchParams }: PageProps<"/panel/so
               className={cn(
                 "-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors",
                 activo
-                  ? "border-primary text-foreground"
+                  ? "border-[#d73523] text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground",
               )}
             >
