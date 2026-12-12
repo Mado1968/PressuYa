@@ -104,7 +104,7 @@ export function fraseDeEvento(tipo: string, metaJson: string): Frase {
       };
     }
 
-    case "seccion_leida": {
+    case "secció_llegida": {
       const seccion = texto(meta, "secció") as Seccion | null;
       const duracion = numero(meta, "duració");
       return {
@@ -114,7 +114,7 @@ export function fraseDeEvento(tipo: string, metaJson: string): Frase {
       };
     }
 
-    case "resposta_cliente":
+    case "resposta_client":
       return {
         icono: "resposta",
         tono: "avis",
@@ -138,7 +138,7 @@ export function fraseDeEvento(tipo: string, metaJson: string): Frase {
         detalle: texto(meta, "perque") ?? undefined,
       };
 
-    case "cambio_estado": {
+    case "canvi_estat": {
       const a = texto(meta, "a") as Estado | null;
       const etiqueta = a ? (ETIQUETA_ESTADO[a] ?? a) : "un altre estat";
       return {

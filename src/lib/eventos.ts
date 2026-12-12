@@ -106,7 +106,7 @@ export async function cambiarEstado(
     .run();
   if (cambio.rowsAffected !== 1) return false;
 
-  await registrarEvento(presupuestoId, "cambio_estado", {
+  await registrarEvento(presupuestoId, "canvi_estat", {
     de: actual.estado,
     a: nuevo,
     ...(porque ? { porque } : {}),
@@ -138,7 +138,7 @@ export async function marcarRespuesta(presupuestoId: number, texto: string): Pro
     .set({ respondioEn: ts, respuestaTexto: texto })
     .where(eq(presupuesto.id, presupuestoId))
     .run();
-  await registrarEvento(presupuestoId, "resposta_cliente", { texto }, ts);
+  await registrarEvento(presupuestoId, "resposta_client", { texto }, ts);
   // Una respuesta para la persecución aunque el presupuesto ya estuviera En
   // conversación: el máximo de tres toques es por construcción.
   await cancelarTareas(presupuestoId, "el client ha respost");
