@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 function saludo(fecha: Date): string {
   const hora = Number(
-    new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", hour: "2-digit", hour12: false })
+    new Intl.DateTimeFormat("ca-CA", { timeZone: "Europe/Madrid", hour: "2-digit", hour12: false })
       .format(fecha)
       .replace("24", "0"),
   );
@@ -39,11 +39,11 @@ export default async function Inicio() {
 
       <Hoy />
 
-      <section className="overflow-hidden rounded-xl border bg-card">
+      <section className="overflow-hidden rounded-xl border border-[#d73523] bg-card">
         <header className="flex items-baseline justify-between gap-3 border-b px-5 py-3.5">
-          <h2 className="font-semibold">Estat actual - € -</h2>
+          <h1 className="font-semibold">Estat actual.</h1>
           <span className="text-xs text-muted-foreground">
-            sumas de pressupostos,visites i factures.
+            Resum de pressupostos actius, pendents,esborranys.
           </span>
         </header>
         <div className="grid divide-y sm:grid-cols-2 sm:divide-x lg:grid-cols-3">

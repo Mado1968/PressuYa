@@ -154,7 +154,7 @@ export async function Hoy() {
         <h2 className="font-semibold">Avui</h2>
         <span className="text-xs text-muted-foreground">
           {filas.length === 0
-            ? "sin movimientos"
+            ? "sense movimients"
             : `${filas.length} ${filas.length === 1 ? "cosa que atender" : "cosas que atender"}`}
         </span>
       </header>
