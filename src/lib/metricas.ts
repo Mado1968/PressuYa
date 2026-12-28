@@ -115,7 +115,7 @@ export async function losNumeros(): Promise<Metrica[]> {
     tasaDeFirma(),
     tiempoVisitaEnvio(),
   ]);
-  const dias = (n: number) => (n === 1 ? "1 día" : `${Math.round(n * 10) / 10} días`.replace(".", ","));
+  const dias = (n: number) => (n === 1 ? "1 dia" : `${Math.round(n * 10) / 10} dies`.replace(".", ","));
 
   return [
     {
@@ -132,7 +132,7 @@ export async function losNumeros(): Promise<Metrica[]> {
     },
     {
       clave: "guanyat30",
-      etiqueta: "Guanyat en los últimos 30 días",
+      etiqueta: "Guanyat en los últimos 30 dies",
       valor: formatoEurosCorto(ganado.total),
       formula: `suma dels ${ganado.cuantos} pressupostos que han passat a Guanyat en els últims 30 dies`,
     },
@@ -149,7 +149,7 @@ export async function losNumeros(): Promise<Metrica[]> {
     },
     {
       clave: "temps",
-      etiqueta: "De la visita al enviament",
+      etiqueta: "De la sol·licitud al enviament",
       valor: dias(tiempo.despues.dias),
       formula: `mitjana dels ${tiempo.despues.cuantos} pressupostos enviats desde que utilitzes PressuYa`,
       antes: {

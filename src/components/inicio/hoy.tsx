@@ -161,8 +161,7 @@ export async function Hoy() {
 
       {filas.length === 0 ? (
         <p className="px-5 py-8 text-center text-sm text-muted-foreground">
-          Avui no hi ha obertures, ni seguiments programats, ni pressupostos a punt de caducar.
-          Quan n'hi hagi, apareixeran aquí amb el client, la tasca i l'import.
+          No hi ha tasques pendents.
         </p>
       ) : (
         <ul className="divide-y">

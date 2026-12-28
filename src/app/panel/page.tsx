@@ -41,9 +41,9 @@ export default async function Inicio() {
 
       <section className="overflow-hidden rounded-x3 border border-[#d73523] bg-card">
         <header className="flex items-baseline justify-between gap-3 border-b px-5 py-3.5">
-          <h1 className="font-semibold">Estat actual.</h1>
+          <h1 className="font-semibold">Estat.</h1>
           <span className="text-xs text-muted-foreground">
-            Resum de pressupostos actius,pendents,esborranys.
+           
           </span>
         </header>
         <div className="grid divide-y sm:grid-cols-2 sm:divide-x lg:grid-cols-3">
