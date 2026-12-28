@@ -73,7 +73,7 @@ export async function guardarVisita(visita: VisitaParaGuardar): Promise<Resultad
 
   const conceptos = visita.conceptos.filter((c) => c.descripcion.trim());
   if (conceptos.length === 0) {
-    return { ok: false, mensaje: "La visita no té ni un concepte: no hi ha res a presupostar." };
+    return { ok: false, mensaje: "La sol·licitud no té ni un concepte: no hi ha res a pressupostar." };
   }
 
   const solicitudId = await guardarSolicitud({

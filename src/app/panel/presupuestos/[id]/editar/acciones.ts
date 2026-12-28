@@ -78,9 +78,9 @@ async function borrador(presupuestoId: number) {
     .from(presupuesto)
     .where(eq(presupuesto.id, presupuestoId))
     .get();
-  if (!fila) throw new Error("Aquest presupost ja no existeix.");
+  if (!fila) throw new Error("Aquest pressupost no existeix.");
   if (fila.estado !== "borrador") {
-    throw new Error("El presupuesto ja està enviat: el document no es pot canviar.");
+    throw new Error("El pressupost està enviat: el document no es pot canviar.");
   }
   return fila;
 }
@@ -117,7 +117,7 @@ export async function guardarLinea(
   return intentar(async () => {
     await borrador(presupuestoId);
     const fila = await leerLinea(lineaId, presupuestoId);
-    if (!fila) return { ok: false, mensaje: "Aquesta línia ja no està al pressupost." };
+    if (!fila) return { ok: false, mensaje: "Aquesta línia no està al pressupost." };
 
     const parche: Partial<typeof linea.$inferInsert> = {};
 
@@ -156,7 +156,7 @@ export async function guardarLinea(
         return {
           ok: false,
           mensaje:
-            "Aquesta línia surt del banc de preus: el preu es camvia desde Preus, no desde aquí.",
+            "Aquesta linia surt del banc de preus: el preu es camvia desde Preus, no desde aquí.",
         };
       }
       if (!Number.isInteger(campos.precio) || campos.precio < 0) {
@@ -188,7 +188,7 @@ export async function alternarOpcional(
   return intentar(async () => {
     await borrador(presupuestoId);
     const fila = await leerLinea(lineaId, presupuestoId);
-    if (!fila) return { ok: false, mensaje: "Aquesta línia ja no està al pressupost." };
+    if (!fila) return { ok: false, mensaje: "Aquesta linia no està al pressupost." };
 
     await db.update(linea)
       .set({ opcional, elegida: !opcional })
@@ -205,7 +205,7 @@ export async function borrarLinea(presupuestoId: number, lineaId: number): Promi
   return intentar(async () => {
     await borrador(presupuestoId);
     const fila = await leerLinea(lineaId, presupuestoId);
-    if (!fila) return { ok: false, mensaje: "Aquesta línia ja no està al pressupost." };
+    if (!fila) return { ok: false, mensaje: "Aquesta linia no està al pressupost." };
 
     await db.delete(linea).where(eq(linea.id, lineaId)).run();
     return { ok: true, importes: await cerrar(presupuestoId) };
@@ -226,7 +226,7 @@ export async function anadirDelBanco(
       .from(partida)
       .where(and(eq(partida.id, partidaId), eq(partida.activa, true)))
       .get();
-    if (!p) return { ok: false, mensaje: "Aquesta partida ja no està activa al banc." };
+    if (!p) return { ok: false, mensaje: "Aquesta partida no està activa al banc." };
 
     const cantidad = Number.isFinite(medicion) && medicion > 0 ? Math.round(medicion * 100) / 100 : 1;
     const id = await anadirLinea(presupuestoId, lineaDesdePartida(p, cantidad));
@@ -250,7 +250,7 @@ export async function anadirLineaAMano(
   return intentar(async () => {
     await borrador(presupuestoId);
     const texto = descripcion.trim();
-    if (!texto) return { ok: false, mensaje: "Escriu què s'ha que fer en aquesta línia." };
+    if (!texto) return { ok: false, mensaje: "Escriu què s'ha que fer en aquesta linia." };
     if (!UNIDADES.includes(unidad as Unidad)) {
       return { ok: false, mensaje: "Aquesta unitat no existeix." };
     }
@@ -281,7 +281,7 @@ export async function ponerPrecioAMano(
   return intentar(async () => {
     await borrador(presupuestoId);
     const fila = await leerLinea(lineaId, presupuestoId);
-    if (!fila) return { ok: false, mensaje: "Aquesta línia ja no està al pressupost." };
+    if (!fila) return { ok: false, mensaje: "Aquesta linia no està al pressupost." };
     if (!Number.isInteger(precio) || precio <= 0) {
       return { ok: false, mensaje: "Indica un preu més gran que zero." };
     }
@@ -327,19 +327,19 @@ export async function anadirAlBanco(
   return intentar(async () => {
     await borrador(presupuestoId);
     const fila = await leerLinea(lineaId, presupuestoId);
-    if (!fila) return { ok: false, mensaje: "Aquesta línia ja no està al pressupost." };
+    if (!fila) return { ok: false, mensaje: "Aquesta linia no està al pressupost." };
 
     const codigo = datos.codigo.trim().toUpperCase();
     if (!/^[A-Z0-9]{2,6}-[0-9]{1,3}$/.test(codigo)) {
       return { ok: false, mensaje: "El codi va com en del banc: tres lletres, guió y nombre (per exemple ALB-11)." };
     }
     if (await partidaPorCodigo(codigo)) {
-      return { ok: false, mensaje: `El codi ${codigo} ja está al banc: utilitza un altre.` };
+      return { ok: false, mensaje: `El codi ${codigo} ja está al banc: utilitzen un altre.` };
     }
     const nombre = datos.nombre.trim();
     if (!nombre) return { ok: false, mensaje: "La partida necessita un nom." };
     const capitulo = datos.capitulo.trim();
-    if (!capitulo) return { ok: false, mensaje: "Escull el capítul al que pertany." };
+    if (!capitulo) return { ok: false, mensaje: "Escull el capítol al que pertany." };
     if (!UNIDADES.includes(datos.unidad as Unidad)) {
       return { ok: false, mensaje: "Aquesta unitat no existeix." };
     }

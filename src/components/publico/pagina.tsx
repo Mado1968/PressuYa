@@ -271,37 +271,37 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
               <Sello sello={datos.firma} total={importes.total} />
             ) : datos.caducado ? (
               <p className="text-sm text-muted-foreground">
-                Para retomar esta obra, llama a Francesc al{" "}
+                Per a reprendre, truca al{" "}
                 <a
                   href={`tel:${datos.empresa.telefono.replace(/\s/g, "")}`}
                   className="font-medium text-black"
                 >
                   {datos.empresa.telefono}
                 </a>{" "}
-                y actualizamos los precios.
+                i actualitzem els preus.
               </p>
             ) : datos.cerrado ? (
               <p className="text-sm text-muted-foreground">
-                Este presupuesto ya está cerrado. Si necesitas otro, llámanos al{" "}
+                Aquest pressupost ja està tancat. Si en necessites un altre, truca al{" "}
                 <span className="cifra font-medium text-foreground">{datos.empresa.telefono}</span>.
               </p>
             ) : (
               <>
                 <h2 className="text-base font-semibold tracking-tight">
-                  ¿Le Damos al Botón y Empezamos?
+                  Prem el Botó i començem?
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Acepta el presupuesto firmando aquí mismo. Si te queda alguna duda, escríbenos y
-                  Francesc te llama.
+                  Accepta el pressupost signant aquí mateix. Si tens dubtes, escriu-nos i
+                  et truquem.
                 </p>
                 <div className="no-imprimir mt-4 hidden flex-wrap gap-2 sm:flex">
                   <BotonPrimario onClick={() => setAbreFirma(true)}>
                     <PenLineIcon className="size-4" />
-                    Aceptar Presupuesto
+                    Acceptar Presupost
                   </BotonPrimario>
                   <BotonSecundario onClick={() => setAbreDudas(true)}>
                     <MessageCircleIcon className="size-4" />
-                    Tengo Dudas
+                    Tinc Dubtes
                   </BotonSecundario>
                 </div>
               </>
@@ -314,7 +314,7 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
                 className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 <DownloadIcon className="size-4" />
-                Descargar en PDF
+                Descarregar en PDF
               </button>
             </div>
           </section>
@@ -329,7 +329,7 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
       {puedeAceptar && (
         <div className="no-imprimir fixed inset-x-0 bottom-0 z-40 border-t bg-card px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
           <p className="mb-2 flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
-            <span>Total con IVA</span>
+            <span>Total amb IVA</span>
             <span className="cifra text-base font-semibold text-foreground">
               {formatoEuros(importes.total)}
             </span>
@@ -337,11 +337,11 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
           <div className="flex gap-2">
             <BotonSecundario onClick={() => setAbreDudas(true)} className="flex-1">
               <MessageCircleIcon className="size-4" />
-              Tengo Dudas
+              Tinc Dubtes
             </BotonSecundario>
             <BotonPrimario onClick={() => setAbreFirma(true)} className="flex-[1.4]">
               <PenLineIcon className="size-4" />
-              Aceptar
+              Acceptar
             </BotonPrimario>
           </div>
         </div>
@@ -458,11 +458,11 @@ function Sello({ sello, total }: { sello: NonNullable<DatosPublicos["firma"]>; t
     <div className="evitar-corte">
       <div className="flex items-center gap-2 text-ganado">
         <CheckIcon className="size-5" />
-        <h2 className="text-base font-semibold tracking-tight">Presupuesto Aceptado y Firmado</h2>
+        <h2 className="text-base font-semibold tracking-tight">Pressupost acceptat i signat</h2>
       </div>
       <div className="mt-3 flex flex-wrap items-end gap-x-8 gap-y-4">
         <div>
-          <p className="text-[11px] font-medium tracking-wide text-muted-foreground">FIRMA</p>
+          <p className="text-[11px] font-medium tracking-wide text-muted-foreground">SIGNATURA</p>
           {/* La firma es un data URL: no pasa por el optimizador de imágenes. */}
           <img
             src={sello.png}
@@ -472,13 +472,13 @@ function Sello({ sello, total }: { sello: NonNullable<DatosPublicos["firma"]>; t
         </div>
         <dl className="space-y-0.5 text-xs text-muted-foreground">
           <p>
-            Firmado el <span className="text-foreground">{sello.fecha}</span> a las{" "}
+            Signat el <span className="text-foreground">{sello.fecha}</span> a les{" "}
             <span className="cifra text-foreground">{sello.hora}</span>
           </p>
           {sello.dispositivo && <p>Desde un {sello.dispositivo}</p>}
           {sello.ip && <p className="cifra">IP {sello.ip}</p>}
           <p className="pt-1 font-medium text-foreground">
-            Importe Aceptado: <span className="cifra">{formatoEuros(total)}</span>
+            Import Acceptat: <span className="cifra">{formatoEuros(total)}</span>
           </p>
         </dl>
       </div>
@@ -491,10 +491,10 @@ function AvisoCaducado() {
     <div className="evitar-corte mb-4 flex items-start gap-3 rounded-xl border border-conversacion/30 bg-conversacion-fondo px-4 py-3">
       <CircleAlertIcon className="mt-0.5 size-4 shrink-0 text-conversacion" />
       <div className="text-sm">
-        <p className="font-medium text-conversacion">Este Presupuesto Ha Caducado</p>
+        <p className="font-medium text-conversacion">Aquest pressupost ha caducat</p>
         <p className="mt-0.5 text-muted-foreground">
-          Puedes consultarlo y descargarlo, pero ya no se puede aceptar: los precios de material
-          cambian y hay que revisarlos. Llámanos y te lo actualizamos en el día.
+          Pots consultar-lo i descarregar-lo, però ja no es pot acceptar: els preus
+          canvien i cal revisar-los. Truca'ns i ho actualitzem.
         </p>
       </div>
     </div>
@@ -506,10 +506,10 @@ function AvisoFirmado({ sello }: { sello: NonNullable<DatosPublicos["firma"]> })
     <div className="evitar-corte mb-4 flex items-start gap-3 rounded-xl border border-ganado/30 bg-ganado-fondo px-4 py-3">
       <CheckIcon className="mt-0.5 size-4 shrink-0 text-ganado" />
       <div className="text-sm">
-        <p className="font-medium text-ganado">Presupuesto Aceptado</p>
+        <p className="font-medium text-ganado">Pressupost Acceptat</p>
         <p className="mt-0.5 text-muted-foreground">
-          Lo firmaste el {sello.fecha} a las {sello.hora}. Francesc se pondrá en contacto contigo para
-          cerrar las fechas de la obra.
+          El vas signar el {sello.fecha} a les {sello.hora}. Ens posarem en contacto per
+          tancar las dates.
         </p>
       </div>
     </div>
@@ -521,10 +521,10 @@ function AvisoRespondido() {
     <div className="no-imprimir mb-4 flex items-start gap-3 rounded-xl border border-conversacion/30 bg-conversacion-fondo px-4 py-3">
       <MessageCircleIcon className="mt-0.5 size-4 shrink-0 text-conversacion" />
       <div className="text-sm">
-        <p className="font-medium text-conversacion">Hemos Recibido Tu Mensaje</p>
+        <p className="font-medium text-conversacion">Hem rebut el teu missatge</p>
         <p className="mt-0.5 text-muted-foreground">
-          Francesc te llama en cuanto pueda. Mientras tanto, el presupuesto sigue aquí por si quieres
-          repasarlo.
+          Et trucarem. Mentres, el pressupost segueix aqui per si vols
+          repassar-lo.
         </p>
       </div>
     </div>

@@ -44,7 +44,7 @@ export default async function Solicitudes({ searchParams }: PageProps<"/panel/so
       textoOriginal: s.textoOriginal,
       conceptos: leerConceptos(s.conceptos),
       estado: s.estado,
-      origen: s.origen === "cliente" ? "cliente" : "Francesc",
+      origen: s.origen === "cliente" ? "client" : "Francesc",
       presupuestoId: s.presupuestoId,
       cuando: formatoRelativo(s.creadoEn, hoy),
     }));

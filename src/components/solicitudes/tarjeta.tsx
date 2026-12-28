@@ -21,14 +21,14 @@ export type SolicitudEnBandeja = {
   textoOriginal: string;
   conceptos: ConceptoCrudo[];
   estado: string;
-  origen: "Francesc" | "cliente";
+  origen: "Francesc" | "client";
   presupuestoId: number | null;
   cuando: string;
 };
 
 export function TarjetaDeSolicitud({ solicitud }: { solicitud: SolicitudEnBandeja }) {
   const conceptos = solicitud.conceptos;
-  const deLaWeb = solicitud.origen === "cliente";
+  const deLaWeb = solicitud.origen === "client";
 
   return (
     <article className="overflow-hidden rounded-xl border bg-card">
@@ -40,7 +40,7 @@ export function TarjetaDeSolicitud({ solicitud }: { solicitud: SolicitudEnBandej
             {deLaWeb && (
               <span className="inline-flex items-center gap-1 rounded-md bg-naranja-suave px-1.5 py-0.5 text-xs font-medium text-conversacion">
                 <GlobeIcon className="size-3" />
-                Desde la Web · Sense Visita
+                Desde la Web
               </span>
             )}
           </div>
@@ -120,7 +120,7 @@ export function TarjetaDeSolicitud({ solicitud }: { solicitud: SolicitudEnBandej
         <p className="break-words text-xs text-muted-foreground [overflow-wrap:anywhere]">
           {deLaWeb
             ? "Ningú ha contactat encara: trucar per a comentar. Si es converteix, cada linia surt en groc i sense preu."
-            : "Al convertir, PressuYa casa cada concepte amb el banc de preus. El que no es defineixi, surt en groc i sense preu."}
+            : "PressuYa casa cada concepte amb el banc de preus. El que no es defineixi, en groc i sense preu."}
         </p>
         <AccionesDeSolicitud
           solicitudId={solicitud.id}

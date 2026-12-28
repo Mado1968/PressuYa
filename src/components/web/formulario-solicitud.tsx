@@ -74,7 +74,7 @@ export function FormularioSolicitud({ telefono }: { telefono: string }) {
             {enviada.nombre ? `Gracias, ${enviada.nombre}` : "Gracias"}
           </h2>
           <p className="mt-2 leading-relaxed text-muted-foreground">
-            Hem rebut la teva sol·licitud. El Francesc et trucarà per concertar una visita: 
+            Hem rebut la teva sol·licitud. El Francesc et trucarà: 
             no donem preus, perquè cada cas és diferent. Després de la visita, tindràs el
             pressupost al dia següent.
           </p>
