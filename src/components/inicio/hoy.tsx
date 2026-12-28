@@ -154,14 +154,14 @@ export async function Hoy() {
         <h2 className="font-semibold">Avui</h2>
         <span className="text-xs text-muted-foreground">
           {filas.length === 0
-            ? "sense movimients"
-            : `${filas.length} ${filas.length === 1 ? "cosa que atender" : "cosas que atender"}`}
+            ? "sense moviments"
+            : `${filas.length} ${filas.length === 1 ? "tens tasca pendent" : "tens tasques pendents"}`}
         </span>
       </header>
 
       {filas.length === 0 ? (
         <p className="px-5 py-8 text-center text-sm text-muted-foreground">
-          Avui no hi ha apertures, ni seguiments programats, ni pressupostos a punt de caducar.
+          Avui no hi ha obertures, ni seguiments programats, ni pressupostos a punt de caducar.
           Quan n'hi hagi, apareixeran aquí amb el client, la tasca i l'import.
         </p>
       ) : (
