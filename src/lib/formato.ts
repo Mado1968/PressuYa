@@ -69,25 +69,25 @@ export function formatoUnidad(unidad: string): string {
   return ETIQUETA_UNIDAD[unidad as Unidad] ?? unidad;
 }
 
-const fechaCorta = new Intl.DateTimeFormat("es-ES", {
+const fechaCorta = new Intl.DateTimeFormat("ca-CA", {
   timeZone: ZONA,
   day: "numeric",
   month: "long",
   year: "numeric",
 });
-const fechaNumerica = new Intl.DateTimeFormat("es-ES", {
+const fechaNumerica = new Intl.DateTimeFormat("ca-CA", {
   timeZone: ZONA,
   day: "2-digit",
   month: "2-digit",
   year: "numeric",
 });
-const horaCorta = new Intl.DateTimeFormat("es-ES", {
+const horaCorta = new Intl.DateTimeFormat("ca-CA", {
   timeZone: ZONA,
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
 });
-const diaYMes = new Intl.DateTimeFormat("es-ES", { timeZone: ZONA, day: "numeric", month: "short" });
+const diaYMes = new Intl.DateTimeFormat("ca-CA", { timeZone: ZONA, day: "numeric", month: "short" });
 
 /** «14 de marzo de 2026». */
 export function formatoFecha(fecha: Date | number | null | undefined): string {
