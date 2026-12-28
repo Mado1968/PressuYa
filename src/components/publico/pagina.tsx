@@ -9,6 +9,7 @@
 // DUEÑO: carril B2.
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { cn } from "cn";
 import {
   CheckIcon,
@@ -79,11 +80,11 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
       if (!res.ok) {
         setElegidas((antes) => ({ ...antes, [linea.id]: !elegida }));
         const cuerpo = (await res.json().catch(() => ({}))) as { error?: string };
-        setFallo(cuerpo.error ?? "No se ha podido guardar el cambio. Vuelve a intentarlo.");
+        setFallo(cuerpo.error ?? "No s'ha pogut desar el canvi. Torna a intentar.");
       }
     } catch {
       setElegidas((antes) => ({ ...antes, [linea.id]: !elegida }));
-      setFallo("No hay conexión. Comprueba la red y vuelve a intentarlo.");
+      setFallo("No hi ha conexió. Comprova la xarxa i torna a intentar.");
     } finally {
       setGuardando(null);
     }
@@ -123,6 +124,14 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
           <header data-seccion="cabecera" className="px-5 py-6 sm:px-8 sm:py-7">
             <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
               <div className="min-w-0">
+                <Image
+                  src="/ttia-logo.png"
+                  alt="Logotipo de TTiA"
+                  width={48}
+                  height={45}
+                  className="mb-2 h-auto w-12"
+                  style={{ height: "auto" }}
+                />
                 <p className="text-xl leading-tight font-semibold tracking-tight text-black">
                   TTiA
                 </p>
@@ -135,11 +144,11 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
                 </p>
               </div>
               <div className="sm:text-right">
-                <p className="text-[22px] leading-7 font-semibold tracking-tight">Presupuesto</p>
+                <p className="text-[22px] leading-7 font-semibold tracking-tight">Pressupost</p>
                 <dl className="mt-2 space-y-0.5 text-xs">
                   <Par etiqueta="NÚMERO" valor={datos.numero} />
                   <Par etiqueta="FECHA" valor={datos.fechaDocumento} />
-                  {datos.validoHasta && <Par etiqueta="VÁLIDO HASTA" valor={datos.validoHasta} />}
+                  {datos.validoHasta && <Par etiqueta="VÀLID FINS" valor={datos.validoHasta} />}
                 </dl>
               </div>
             </div>
@@ -147,7 +156,7 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
             <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-t pt-5">
               <div className="min-w-0">
                 <p className="text-[11px] font-medium tracking-wide text-muted-foreground">
-                  PARA
+                  Per a
                 </p>
                 <p className="mt-1 font-medium">{datos.clienteNombre}</p>
                 <p className="text-sm text-muted-foreground">{datos.direccionObra}</p>
@@ -157,7 +166,7 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
                 <p className="cifra text-[30px] leading-9 font-semibold">
                   {formatoEuros(importes.total)}
                 </p>
-                <p className="text-xs text-muted-foreground">IVA Incluido</p>
+                <p className="text-xs text-muted-foreground">IVA Inclòs</p>
               </div>
             </div>
 
@@ -190,11 +199,11 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
               data-seccion="opcionales"
               className="evitar-corte border-t bg-secondary/40 px-5 py-5 sm:px-8"
             >
-              <h2 className="text-xs font-semibold tracking-wide uppercase">Opcionales</h2>
+              <h2 className="text-xs font-semibold tracking-wide uppercase">Opcionals</h2>
               <p className="mt-1 text-xs text-muted-foreground">
                 {datos.abierto
-                  ? "Márcalos si los quieres y el total se ajusta al momento."
-                  : "Estos son los opcionales de este presupuesto."}
+                  ? "Marcal's si els vols i el total s'ajusta al moment."
+                  : "Aquests són els opcionals d'aquest pressupost."}
               </p>
               <ul className="mt-3 space-y-2">
                 {opcionales.map((linea) => (
@@ -249,7 +258,7 @@ export function PaginaPublica({ datos }: { datos: DatosPublicos }) {
             className="evitar-corte border-t px-5 py-5 text-xs leading-relaxed text-muted-foreground sm:px-8"
           >
             <h2 className="text-xs font-semibold tracking-wide text-foreground uppercase">
-              Condiciones
+              Condicions
             </h2>
             <div className="mt-2 space-y-1">
               {datos.condiciones.split("\n").map((linea, i) => (
@@ -419,7 +428,7 @@ function FilaOpcional({
         <span className="block leading-snug">{formatoTitulo(linea.descripcion)}</span>
         <span className="cifra block text-xs text-muted-foreground">
           {formatoMedicion(linea.medicion)} {formatoUnidad(linea.unidad)} ×{" "}
-          {formatoEuros(linea.precio)} · {linea.elegida ? "incluido en el total" : "no incluido"}
+          {formatoEuros(linea.precio)} · {linea.elegida ? "inclòs en el total" : "no inclòs"}
         </span>
       </span>
       <span className="cifra shrink-0 font-medium whitespace-nowrap">
@@ -508,7 +517,7 @@ function AvisoFirmado({ sello }: { sello: NonNullable<DatosPublicos["firma"]> })
       <div className="text-sm">
         <p className="font-medium text-ganado">Pressupost Acceptat</p>
         <p className="mt-0.5 text-muted-foreground">
-          El vas signar el {sello.fecha} a les {sello.hora}. Ens posarem en contacto per
+          El vas signar el {sello.fecha} a les {sello.hora}. Ens posarem en contacte per
           tancar las dates.
         </p>
       </div>

@@ -87,7 +87,7 @@ export default async function FichaDelPresupuesto({ params }: PageProps<"/panel/
                 <div className="space-y-4">
                   <dl className="space-y-2 text-sm">
                     <Par etiqueta="Total" valor={<Importe centimos={presupuesto.total} />} />
-                    <Par etiqueta="Base Imponible" valor={<Importe centimos={presupuesto.base} />} />
+                    <Par etiqueta="Base Impositiva" valor={<Importe centimos={presupuesto.base} />} />
                     <Par
                       etiqueta="Cost Estimat"
                       valor={<Importe centimos={presupuesto.coste} tono="apagado" />}

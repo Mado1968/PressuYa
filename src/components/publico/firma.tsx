@@ -121,7 +121,7 @@ export function Firma({
       });
       if (!res.ok) {
         const cuerpo = (await res.json().catch(() => ({}))) as { error?: string };
-        setError(cuerpo.error ?? "No se ha podido guardar la firma. Vuelve a intentarlo.");
+        setError(cuerpo.error ?? "No s'ha pogut desar la signatura.Torna a intentar.");
         setEnviando(false);
         return;
       }
@@ -142,11 +142,11 @@ export function Firma({
       <div className="max-h-full w-full overflow-y-auto rounded-t-xl bg-card p-5 shadow-lg sm:max-w-lg sm:rounded-xl">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight">Signa Aquí y la tasca ja és Teva</h2>
+            <h2 className="text-lg font-semibold tracking-tight">Signa per acceptar el pressupost</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Acceptes el pressupost per{" "}
               <strong className="cifra font-semibold text-foreground">{formatoEuros(total)}</strong>,
-              IVA incluido.
+              IVA inclòs.
             </p>
           </div>
           <button
@@ -171,7 +171,7 @@ export function Firma({
         />
         <div className="mt-1.5 flex items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            {hayTrazo ? "Cuando te guste, confírmala." : "Firma con el dedo o con el ratón."}
+            {hayTrazo ? "Quan estiguis conforme, confirmala." : "Signa amb el dit o amb el ratolí."}
           </p>
           <button
             type="button"
@@ -200,7 +200,7 @@ export function Firma({
           ) : (
             <>
               <CheckIcon className="size-4" />
-              Confirmar y Acceptar el Pressupost
+              Confirmar y acceptar el pressupost
             </>
           )}
         </button>
